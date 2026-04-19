@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindBloom Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #eef3f0;
+      color: #1f2d2a;
+    }
+
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #0c5a43, #074232);
+      color: white;
+      padding: 24px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo {
+      position: relative;
+      z-index: 1;
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 35px;
+      display: inline-block;
+      color: rgba(255, 255, 255, 0.88);
+      background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0.88) 0%,
+        rgba(255,255,255,0.88) 42%,
+        rgba(235,240,238,0.35) 48%,
+        rgba(255,255,255,1) 50%,
+        rgba(235,240,238,0.35) 52%,
+        rgba(255,255,255,0.88) 58%,
+        rgba(255,255,255,0.88) 100%
+      );
+      background-size: 220% 100%;
+      background-position: 140% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: logoTextShimmer 6s linear infinite;
+    }
+
+    .logo span {
+      background: linear-gradient(
+        120deg,
+        #cde7dc 0%,
+        #cde7dc 42%,
+        rgba(255,255,255,0.45) 48%,
+        rgba(255,255,255,0.95) 50%,
+        rgba(255,255,255,0.45) 52%,
+        #cde7dc 58%,
+        #cde7dc 100%
+      );
+      background-size: 220% 100%;
+      background-position: 140% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: logoTextShimmer 6s linear infinite;
+    }
+
+    @keyframes logoTextShimmer {
+      0% {
+        background-position: 140% 0;
+      }
+      22% {
+        background-position: -40% 0;
+      }
+      100% {
+        background-position: -40% 0;
+      }
+    }
+
+    .menu-title {
+      font-size: 13px;
+      opacity: 0.8;
+      margin: 22px 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .menu-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: transparent;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .menu-item:hover,
+    .menu-item.active {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+      gap: 15px;
+    }
+
+    .welcome h2 {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .welcome p {
+      color: #5f6f6b;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .datetime {
+      font-size: 15px;
+      font-weight: bold;
+      color: #0c5a43;
+      letter-spacing: 0.3px;
+    }
+
+    .datetime .colon {
+      display: inline-block;
+      width: 8px;
+      text-align: center;
+      animation: blinkColon 1s steps(1, end) infinite;
+    }
+
+    @keyframes blinkColon {
+      0%, 49% {
+        opacity: 1;
+      }
+      50%, 100% {
+        opacity: 0;
+      }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search {
+      padding: 10px 14px;
+      border: 1px solid #d7e4de;
+      border-radius: 12px;
+      outline: none;
+      width: 220px;
+      background: #f7fbf9;
+    }
+
+    .user-badge {
+      background: #e8f2ee;
+      color: #0c5a43;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    .left-column,
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+
+    .card h3 {
+      margin-bottom: 14px;
+      font-size: 20px;
+    }
+
+    .reflection-box textarea {
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      border: 1px solid #d8e5de;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      background: #f8fbfa;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .reflection-box textarea:focus {
+      border-color: #0c5a43;
+      box-shadow: 0 0 0 3px rgba(12, 90, 67, 0.12);
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .primary-btn {
+      background: #0c5a43;
+      color: white;
+    }
+
+    .secondary-btn {
+      background: #e7f1ed;
+      color: #0c5a43;
+    }
+
+    .danger-btn {
+      background: #f6dede;
+      color: #9b3030;
+    }
+
+    .small-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: #f7fbf9;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid #e0ece7;
+    }
+
+    .stat-card h4 {
+      font-size: 14px;
+      color: #60716c;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: bold;
+      color: #0c5a43;
+    }
+
+    .stat-sub {
+      font-size: 13px;
+      color: #60716c;
+      margin-top: 6px;
+    }
+
+    .mood-list {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mood-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #edf5f1;
+      border: 1px solid #d8e5de;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 14px;
+    }
+
+    .mood-chip.active {
+      background: #0c5a43;
+      color: white;
+      border-color: #0c5a43;
+    }
+
+    .prompt-item,
+    .entry-item {
+      background: #f7fbf9;
+      border: 1px solid #e0ece7;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .prompt-item {
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .prompt-item:hover {
+      background: #eef6f2;
+    }
+
+    .entry-date {
+      font-size: 12px;
+      color: #6b7b76;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .entry-mood {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #dcebe5;
+      color: #0c5a43;
+      font-weight: bold;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #0c5a43;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 1000px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .small-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .dashboard {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .search {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo">Mind<span>Bloom</span></div>
+
+      <div class="menu-title">Navigation</div>
+      <div class="menu-item active">Dashboard</div>
+      <div class="menu-item">Reflections</div>
+      <div class="menu-item">Mood Tracker</div>
+      <div class="menu-item">Goals</div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="welcome">
+          <h2>Welcome back</h2>
+          <p>Pause and check in with yourself today.</p>
+          <div class="datetime" id="dateTimeDisplay">Loading...</div>
+        </div>
+
+        <div class="top-actions">
+          <input class="search" type="text" placeholder="Search reflections..." id="searchInput">
+          <div class="user-badge">Sameer</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="left-column">
+          <div class="card">
+            <h3>Self Reflection</h3>
+            <p style="color:#60716c; margin-bottom: 14px;">
+              What went well today? Any challenges that you faced?
+            </p>
+
+            <div class="reflection-box">
+              <textarea id="reflectionText" placeholder="Write your reflection here..."></textarea>
+            </div>
+
+            <div class="button-row">
+              <button class="secondary-btn" id="saveDraftBtn">Save Draft</button>
+              <button class="primary-btn" id="submitBtn">Submit Reflection</button>
+              <button class="danger-btn" id="clearBtn">Clear</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Reflection Overview</h3>
+            <div class="small-grid">
+              <div class="stat-card">
+                <h4>Current Streak</h4>
+                <div class="stat-value" id="streakValue">0</div>
+                <div class="stat-sub">days</div>
+              </div>
+              <div class="stat-card">
+                <h4>Total Entries</h4>
+                <div class="stat-value" id="entriesValue">0</div>
+                <div class="stat-sub">saved reflections</div>
+              </div>
+              <div class="stat-card">
+                <h4>Selected Mood</h4>
+                <div class="stat-value" id="moodValue">-</div>
+                <div class="stat-sub">today's feeling</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Recent Reflections</h3>
+            <div id="entriesContainer">
+              <div class="entry-item">
+                <div class="entry-date">No entries yet</div>
+                <div>Submit a reflection to see it here.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-column">
+          <div class="card">
+            <h3>Choose Your Mood</h3>
+            <div class="mood-list" id="moodList">
+              <div class="mood-chip active">Calm</div>
+              <div class="mood-chip">Happy</div>
+              <div class="mood-chip">Tired</div>
+              <div class="mood-chip">Stressed</div>
+              <div class="mood-chip">Proud</div>
+              <div class="mood-chip">Grateful</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Prompt Ideas</h3>
+            <div class="prompt-item">What made you smile today?</div>
+            <div class="prompt-item">What challenged you the most?</div>
+            <div class="prompt-item">What is one thing you handled well?</div>
+            <div class="prompt-item">What do you want to improve tomorrow?</div>
+          </div>
+
+          <div class="card">
+            <h3>Daily Focus</h3>
+            <div class="prompt-item" style="cursor: default;">
+              Be honest with yourself, but also kind to yourself.
+            </div>
+            <div class="prompt-item" style="cursor: default;">
+              Small progress is still progress.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Saved</div>
+
+  <script>
+    const reflectionText = document.getElementById("reflectionText");
+    const saveDraftBtn = document.getElementById("saveDraftBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const toast = document.getElementById("toast");
+    const entriesContainer = document.getElementById("entriesContainer");
+    const streakValue = document.getElementById("streakValue");
+    const entriesValue = document.getElementById("entriesValue");
+    const moodValue = document.getElementById("moodValue");
+    const moodChips = document.querySelectorAll(".mood-chip");
+    const promptItems = document.querySelectorAll(".prompt-item");
+    const searchInput = document.getElementById("searchInput");
+    const dateTimeDisplay = document.getElementById("dateTimeDisplay");
+
+    let currentMood = "Calm";
+    let entries = JSON.parse(localStorage.getItem("mindbloomDashboardEntries")) || [];
+    let streak = Number(localStorage.getItem("mindbloomDashboardStreak")) || 0;
+    let draft = localStorage.getItem("mindbloomDashboardDraft") || "";
+
+    reflectionText.value = draft;
+    moodValue.textContent = currentMood;
+    streakValue.textContent = streak;
+    entriesValue.textContent = entries.length;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 1800);
+    }
+
+    function updateDateTime() {
+      const now = new Date();
+
+      const datePart = now.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+      const ampm = hours >= 12 ? "PM" : "AM";
+
+      hours = hours % 12;
+      if (hours === 0) hours = 12;
+
+      dateTimeDisplay.innerHTML =
+        `${datePart} &nbsp;|&nbsp; ${hours}<span class="colon">:</span>${minutes}<span class="colon">:</span>${seconds} ${ampm}`;
+    }
+
+    function renderEntries(filter = "") {
+      entriesContainer.innerHTML = "";
+
+      const filtered = entries
+        .slice()
+        .reverse()
+        .filter(entry =>
+          entry.text.toLowerCase().includes(filter.toLowerCase()) ||
+          entry.mood.toLowerCase().includes(filter.toLowerCase())
+        );
+
+      if (filtered.length === 0) {
+        entriesContainer.innerHTML = `
+          <div class="entry-item">
+            <div class="entry-date">No matching entries</div>
+            <div>Try a different search or submit a new reflection.</div>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(entry => {
+        const div = document.createElement("div");
+        div.className = "entry-item";
+        div.innerHTML = `
+          <div class="entry-date">${entry.date}</div>
+          <div class="entry-mood">${entry.mood}</div>
+          <div>${entry.text}</div>
+        `;
+        entriesContainer.appendChild(div);
+      });
+    }
+
+    moodChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        moodChips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentMood = chip.textContent.trim();
+        moodValue.textContent = currentMood;
+        showToast("Mood selected: " + currentMood);
+      });
+    });
+
+    promptItems.forEach(item => {
+      item.addEventListener("click", () => {
+        if (!item.closest(".card") || item.parentElement.id === "entriesContainer") return;
+        reflectionText.value = item.textContent + "\n\n";
+        reflectionText.focus();
+        showToast("Prompt added");
+      });
+    });
+
+    saveDraftBtn.addEventListener("click", () => {
+      localStorage.setItem("mindbloomDashboardDraft", reflectionText.value);
+      showToast("Draft saved");
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const text = reflectionText.value.trim();
+
+      if (!text) {
+        showToast("Write something first");
+        return;
+      }
+
+      const entry = {
+        text,
+        mood: currentMood,
+        date: new Date().toLocaleString()
+      };
+
+      entries.push(entry);
+      localStorage.setItem("mindbloomDashboardEntries", JSON.stringify(entries));
+
+      streak += 1;
+      localStorage.setItem("mindbloomDashboardStreak", streak);
+
+      localStorage.removeItem("mindbloomDashboardDraft");
+      reflectionText.value = "";
+
+      streakValue.textContent = streak;
+      entriesValue.textContent = entries.length;
+
+      renderEntries(searchInput.value);
+      showToast("Reflection submitted");
+    });
+
+    clearBtn.addEventListener("click", () => {
+      reflectionText.value = "";
+      showToast("Cleared");
+    });
+
+    searchInput.addEventListener("input", () => {
+      renderEntries(searchInput.value);
+    });
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+    renderEntries();
+  </script>
+</body>
+</html>
